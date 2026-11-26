@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>GTA 6 Spoiler Shield</title>
+<style>
+  body { width: 300px; margin: 0; padding: 14px 16px; font: 13px/1.4 system-ui, sans-serif; background: #15151a; color: #eee; }
+  h1 { font-size: 15px; margin: 0 0 2px; }
+  .sub { color: #999; font-size: 12px; margin-bottom: 12px; }
+  .row { display: flex; align-items: center; justify-content: space-between; margin: 10px 0; gap: 8px; }
+  label { cursor: pointer; }
+  .seg { display: flex; border: 1px solid #3a3a44; border-radius: 8px; overflow: hidden; }
+  .seg button { flex: 1; background: none; border: 0; color: #ccc; padding: 5px 10px; font: inherit; cursor: pointer; }
+  .seg button.on { background: #ff4fa3; color: #111; font-weight: 600; }
+  textarea { width: 100%; box-sizing: border-box; height: 64px; background: #0e0e12; color: #eee; border: 1px solid #3a3a44; border-radius: 8px; padding: 6px; font: 12px/1.4 ui-monospace, monospace; resize: vertical; }
+  .hint { color: #888; font-size: 11px; margin-top: 4px; }
+  .count { margin-top: 12px; padding-top: 10px; border-top: 1px solid #2a2a32; color: #aaa; font-size: 12px; display: flex; justify-content: space-between; }
+  .count button { background: none; border: 0; color: #888; cursor: pointer; font: inherit; text-decoration: underline; }
+</style>
+</head>
+<body>
+  <h1>GTA 6 Spoiler Shield</h1>
+  <div class="sub">Esconde tweets que falam de GTA 6.</div>
+
+  <div class="row"><label for="enabled">Ativado</label><input type="checkbox" id="enabled"></div>
+
+  <div class="row"><span>Modo</span>
+    <div class="seg" data-key="mode">
+      <button data-v="blur">Borrar</button><button data-v="black">Preto</button>
+    </div>
+  </div>
+
+  <div class="row"><span>Sensibilidade</span>
+    <div class="seg" data-key="sensitivity">
+      <button data-v="baixa">Baixa</button><button data-v="media">Média</button><button data-v="alta">Alta</button>
+    </div>
+  </div>
+  <div class="hint" id="sensHint"></div>
+
+  <div class="row"><label for="mediaBoost">Rigor extra com foto/vídeo</label><input type="checkbox" id="mediaBoost"></div>
+  <div class="row"><label for="trends">Esconder nos Assuntos do momento</label><input type="checkbox" id="trends"></div>
+
+  <div style="margin-top:10px">Termos extras (um por linha)</div>
+  <textarea id="extraTerms" placeholder="ex: duval&#10;meu termo=5"></textarea>
+  <div class="hint">Peso padrão 10 (bloqueia sempre). Use <code>termo=peso</code> para um peso menor.</div>
+
+  <div class="count"><span id="count">0 tweets escondidos</span><button id="reset">zerar</button></div>
+<script src="popup.js"></script>
+</body>
+</html>
